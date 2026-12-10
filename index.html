@@ -800,7 +800,7 @@ function listContact(){const c=S.config;
  <div class="chero"><div class="logo">${img(c.logo,tr('Logo de la ligue'))}</div><div><p class="help" style="margin:0">${tr("Administration de l'appli")}</p><h2 style="font-size:clamp(30px,4vw,44px)">${esc(c.adminNom||'Admin')}</h2></div></div></div>`}
 /* ---------- bulletin d'adhésion en ligne (démarche 1) ---------- */
 const ADH_TO=['irf.zei@lfb.es','seloua.kerbout@aefe.fr'];
-const ADH_ENDPOINT='';/* adresse de l'application Web Google Apps Script (envoi direct + dépôt Drive) */
+const ADH_ENDPOINT='https://script.google.com/macros/s/AKfycbzaXMkEML6XxR7RAuEQN3w5n-2Wyr6qkPBQvsJm1YhXzGQziSPZ_IHFbtmXEoSB29qCkA/exec';/* adresse de l'application Web Google Apps Script (envoi direct + dépôt Drive) */
 const b64=blob=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(blob)});
 async function adhDirect(v){const name=`Bulletin_adhesion_ligue_ZEI_2026-2027_${(v.etab||'etablissement').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_').replace(/^_|_$/g,'')}.pdf`;
  const pdf=await b64(adhPdf(v));
