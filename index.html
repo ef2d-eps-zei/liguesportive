@@ -357,7 +357,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
  .mbar button{background:none;border:0;color:inherit;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
 }
 @media (max-width:600px){.tools{width:100%;flex-wrap:nowrap}.tools .search{flex:1;width:auto}
- .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips>*{flex:none}.chips .fl{flex:none;width:min(320px,80vw)!important}
+ .chips{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}.chips::-webkit-scrollbar{display:none}.chips>*{flex:none}.chips .fl{flex:none;width:min(320px,80vw)!important}
  form.f .chips,.mb .chips{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}
  .art{aspect-ratio:16/9}.wrap{padding-top:20px}.top h1{font-size:28px}.cal-r{grid-template-columns:92px minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 56px}.bar i{grid-column:1/-1;order:3}.hero .sun{width:140px;height:140px}.jrow{grid-template-columns:minmax(0,1fr) 44px}.jrow select,.jrow input[type=number]{grid-column:1}}
 @media (prefers-reduced-motion:reduce){.card,.side{transition:none}.card:hover{transform:none}}
@@ -505,6 +505,8 @@ nav{flex:0 0 auto!important}.side-contact{padding:2px 8px 6px;margin-bottom:auto
  .sc-card a{display:inline-block;padding:6px 0}
 }
 @media (max-width:900px){.ffe-k b{font-size:22px}.mb{padding-left:16px;padding-right:16px}}
+.chips:has(+.chips2){margin-bottom:8px}
+@media (max-width:600px){.chips{gap:6px}.chips .chip{padding:0 14px;font-size:15px}.chips .chip{max-width:100%}.ctabs .chip{white-space:normal!important;text-align:left;line-height:1.25;padding:8px 14px;flex:0 1 auto!important;min-height:44px;height:auto}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -698,7 +700,7 @@ const etabField=()=>S.admin?`<label class="fl"><span>${tr("Nom de l'établisseme
 const roNote=()=>S.canWrite===false&&!S.admin?`<p class="note">${tr("Votre accès est en consultation seule. Demandez à l'administration de la ligue un accès qui permet la saisie.")}</p>`:'';
 
 /* ---------- pages ---------- */
-function headActions(){const d=S.f.deg||'';return `<div class="chips">${[['','Toutes les actions'],['pres','En présentiel'],['dist','À distance']].map(([v,l])=>`<button class="chip${(S.f.atype||'')===v?' on':''}" data-atype="${v}">${tr(l)}</button>`).join('')}<span style="width:12px"></span>${[['','Tous'],['1D','1er degré'],['2D','2nd degré']].map(([v,l])=>`<button class="chip${d===v?' on':''}" data-deg="${v}">${tr(l)}</button>`).join('')}</div>`}
+function headActions(){const d=S.f.deg||'';return `<div class="chips">${[['','Toutes les actions'],['pres','En présentiel'],['dist','À distance']].map(([v,l])=>`<button class="chip${(S.f.atype||'')===v?' on':''}" data-atype="${v}">${tr(l)}</button>`).join('')}</div><div class="chips chips2">${[['','Tous'],['1D','1er degré'],['2D','2nd degré']].map(([v,l])=>`<button class="chip${d===v?' on':''}" data-deg="${v}">${tr(l)}</button>`).join('')}</div>`}
 function card(a){return `<button class="card" data-open="action:${esc(a.id)}"><div class="art c-${esc(a.couleur||'cob')}${blob(a.image)?' has-img':''}"><span class="sic">${sic(a)}</span>${blob(a.image)?img(a.image):`<i class="sun"></i><span>${esc(a.lieu||tr(TYPES[a.type]||''))}</span>`}</div><div class="card-b"><p class="meta">${esc(dates(a)||tr('Dates à préciser'))}</p><h3>${esc(a.titre)}</h3><p class="sub">${esc(a.public||'')}</p>${cardFoot(a)}</div></button>`}
 function cardFoot(a){const d=prData(a),ids=[...new Set([...d.rem,...d.ins,...d.res].map(r=>r.etabId).filter(Boolean))];if(!ids.length&&!d.hasRes)return '';
  const fl=ids.slice(0,6).map(id=>{const e=E(id);return e?`<span class="cflag" title="${esc(e.nom)}">${flagSvg(e)}</span>`:''}).join('');
