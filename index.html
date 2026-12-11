@@ -372,7 +372,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
 @media (max-width:700px){.hb{grid-template-columns:1fr}.hb .deco{min-height:0;height:130px;border-left:0;border-top:4px solid var(--saff)}.hb .txt{padding-bottom:16px}}
 .sidewho{margin:10px 4px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);color:#DDE3F0;font-size:13px;line-height:1.4}.sidewho:empty{display:none}.sidewho b{display:block;color:var(--saff)}.sidewho button{background:none;border:0;padding:0;margin-top:4px;color:#fff;text-decoration:underline;cursor:pointer;font:inherit}
 /* compact : pages et menu un peu plus petits, menu sans défilement */
-.app{grid-template-columns:256px minmax(0,1fr)}
+@media (min-width:901px){.app{grid-template-columns:256px minmax(0,1fr)}}
 .side{overflow-y:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}
 nav{overflow:visible;flex:1 0 auto;padding:6px 8px}
 nav a{min-height:34px;padding:5px 10px;gap:10px;font-size:14.5px;line-height:1.25}
@@ -491,6 +491,20 @@ nav{flex:0 0 auto!important}.side-contact{padding:2px 8px 6px;margin-bottom:auto
 .ffe-tc .ffe-t{font-size:13px}
 @media (max-width:900px){.ffe-k{grid-template-columns:repeat(2,minmax(0,1fr))}.ffe-ts{grid-template-columns:1fr}}
 @media (max-width:640px){.cal-r:has(.rside){grid-template-columns:92px minmax(0,1fr)}.cal-r .rside{grid-column:2;justify-self:start;margin-left:0}}
+/* écrans tactiles (smartphones, tablettes) : taille réelle et cibles faciles à toucher */
+@media (pointer:coarse){
+ .wrap{zoom:1!important}
+ input,select,textarea{font-size:16px!important}
+ .lang button{min-height:40px;min-width:44px}
+ .lnk{min-height:42px}
+ .ck input[type=checkbox],.ck input[type=radio]{width:22px;height:22px}
+ label.ck{min-height:40px;align-items:center}
+ .chip{min-height:42px}
+ .rpill{min-height:40px}
+ nav a{min-height:44px}nav a.sub{min-height:42px}
+ .sc-card a{display:inline-block;padding:6px 0}
+}
+@media (max-width:900px){.ffe-k b{font-size:22px}.mb{padding-left:16px;padding-right:16px}}
 [hidden]{display:none!important}
 </style>
 </head>
